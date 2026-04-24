@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BFHL Hierarchy Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <main class="layout">
+      <section class="hero card">
+        <p class="kicker">SRM Round 1</p>
+        <h1>BFHL Hierarchy Explorer</h1>
+        <p class="subtext">
+          Paste node relationships, call your hosted <strong>POST /bfhl</strong> API, and inspect trees, cycles,
+          invalid entries, duplicates, and summary metrics in a clean review-ready layout.
+        </p>
+      </section>
+
+      <section class="card form-card">
+        <div class="field">
+          <label for="apiBaseUrl">Backend API Base URL (base URL only)</label>
+          <input id="apiBaseUrl" type="url" placeholder="https://your-backend.onrender.com" />
+          <p class="hint">Use the base URL only. The frontend appends <code>/bfhl</code> automatically.</p>
+        </div>
+
+        <div class="field">
+          <label for="nodeInput">Node entries</label>
+          <textarea id="nodeInput" rows="8" placeholder="A->B, A->C, B->D"></textarea>
+          <p class="hint">Use comma or newline separated values. Whitespace is trimmed automatically.</p>
+        </div>
+
+        <button id="submitBtn" class="btn">Analyze Hierarchies</button>
+        <p id="status" class="status" aria-live="polite"></p>
+      </section>
+
+      <section id="results" class="results"></section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
